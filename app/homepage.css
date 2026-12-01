@@ -16,7 +16,7 @@ body:has(.drift-landing) {
   --drift-gold: #e3c18a;
   --drift-gold-hover: #f1d5a6;
   --drift-ink: #211910;
-  font-family: 'Inter Variable', 'Inter', sans-serif;
+  font-family: var(--homepage-inter), 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

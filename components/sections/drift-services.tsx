@@ -16,6 +16,7 @@ export function DriftServices() {
     if (!list.current || !('IntersectionObserver' in window)) return;
 
     const cards = Array.from(list.current.querySelectorAll('article'));
+    const desktop = window.matchMedia('(min-width: 1024px)');
     const visible = new Set<Element>();
     const highlight = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
@@ -38,12 +39,20 @@ export function DriftServices() {
       }
     }) : null;
 
-    for (const card of cards) {
-      highlight.observe(card);
-      reveal?.observe(card);
+    function syncHighlight() {
+      highlight.disconnect();
+      visible.clear();
+      if (desktop.matches) {
+        for (const card of cards) highlight.observe(card);
+      }
     }
 
+    syncHighlight();
+    desktop.addEventListener('change', syncHighlight);
+    for (const card of cards) reveal?.observe(card);
+
     return () => {
+      desktop.removeEventListener('change', syncHighlight);
       highlight.disconnect();
       reveal?.disconnect();
       for (const card of cards) card.removeAttribute('data-reveal');
