@@ -8,9 +8,19 @@ import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { siteConfig } from '@/lib/config';
 
+const homepageUrl = new URL('https://ao-jade.vercel.app');
+const shareTitle = 'AO Enterprises | Commercial Supply & Procurement';
+const shareImage = {
+  url: '/media/ao-share.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'AO Enterprises wordmark and folded star on a smoked-brass background',
+};
+
 export const metadata: Metadata = {
+  metadataBase: homepageUrl,
   title: {
-    default: 'AO Enterprises | Commercial Supply & Procurement',
+    default: shareTitle,
     template: '%s | AO Enterprises',
   },
   description: siteConfig.description,
@@ -18,6 +28,16 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_ZA',
     siteName: siteConfig.name,
+    url: homepageUrl,
+    title: shareTitle,
+    description: siteConfig.description,
+    images: [shareImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: shareTitle,
+    description: siteConfig.description,
+    images: [shareImage],
     title: 'AO Enterprises | Commercial Supply & Procurement',
     description: siteConfig.description,
   },
