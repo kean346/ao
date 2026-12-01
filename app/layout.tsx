@@ -38,8 +38,6 @@ export const metadata: Metadata = {
     title: shareTitle,
     description: siteConfig.description,
     images: [shareImage],
-    title: 'AO Enterprises | Commercial Supply & Procurement',
-    description: siteConfig.description,
   },
 };
 
