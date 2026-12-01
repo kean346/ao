@@ -8,7 +8,7 @@ export function OrderSection() {
 
   return (
     <div className={styles.section}>
-      <div className="frame-width">
+      <div className={`frame-width ${styles.frame}`}>
         <section id="contact" aria-labelledby="order-title">
           <div className={styles.intro}>
             <div>

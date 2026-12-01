@@ -1,21 +1,23 @@
 .section {
-  padding-block: clamp(2.75rem, 6.3vw, 6.3rem);
+  padding-block: clamp(2.5rem, 4.75vw, 4.75rem);
   background: #f2ece3;
   color: #27241e;
 }
+
+.section .frame { max-width: 72rem; }
 
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   align-items: end;
   gap: 1.75rem 3rem;
-  padding-bottom: clamp(1.8rem, 4vw, 3.25rem);
+  padding-bottom: clamp(1.35rem, 2.8vw, 2.25rem);
   border-bottom: 1px solid #b6a287;
 }
 
 .intro h2 {
   max-width: 14ch;
-  font-size: clamp(2.5rem, 5.65vw, 5.25rem);
+  font-size: clamp(2rem, 3.8vw, 3.75rem);
   font-weight: 470;
   line-height: 1.01;
   letter-spacing: -.065em;
