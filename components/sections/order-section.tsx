@@ -1,4 +1,5 @@
 import { services, siteConfig } from '@/lib/config';
+import { getRfqEndpoint } from '@/lib/rfq-endpoint';
 import { QuoteForm } from './quote-form';
 import styles from './order-section.module.css';
 
@@ -26,7 +27,7 @@ export function OrderSection() {
             {services.map(service => <span id={`quote-${service.slug}`} key={service.slug} aria-hidden="true" />)}
             <h3>Request a quote</h3>
             <div className={styles.form}>
-              <QuoteForm deliveryEnabled={Boolean(process.env.AO_RFQ_ENDPOINT)} />
+              <QuoteForm deliveryEnabled={Boolean(getRfqEndpoint())} />
             </div>
           </div>
         </section>

@@ -14,6 +14,7 @@ export const requiredFields = {
 
 export type FieldName = keyof typeof requiredFields | 'document' | 'notes';
 export type Errors = Partial<Record<FieldName, string>>;
+export const maxDocumentMegabytes = 4;
 const fileTypes: Record<string, string> = {
   pdf: 'application/pdf',
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -33,7 +34,7 @@ export function todayInPretoria() {
 }
 
 export function documentError(file: File | null | undefined) {
-  if (!file?.name) return;
+  if (!file || (!file.name && file.size === 0)) return;
   const extension = file.name.split('.').pop()?.toLowerCase();
   const expectedType = extension && fileTypes[extension];
 
@@ -41,7 +42,9 @@ export function documentError(file: File | null | undefined) {
     return 'Choose a PDF, DOCX or XLSX document.';
   }
   if (file.size === 0) return 'Choose a document with content.';
-  if (file.size > 10 * 1024 * 1024) return 'Choose a document of 10 MB or less.';
+  if (file.size > maxDocumentMegabytes * 1024 * 1024) {
+    return `Choose a document of ${maxDocumentMegabytes} MB or less.`;
+  }
 }
 
 export const textLimits: Record<Exclude<FieldName, 'document'>, number> = {
@@ -82,6 +85,15 @@ export function quoteErrors(data: FormData): Errors {
   if (attachment && typeof attachment !== 'string') {
     const error = documentError(attachment);
     if (error) errors.document = error;
+  }
+  for (const name of Object.keys(textLimits) as Array<keyof typeof textLimits>) {
+    const values = data.getAll(name);
+    if (values.length > 1 || (values.length === 1 && typeof values[0] !== 'string')) {
+      errors[name] = 'Enter one text value for this field.';
+    }
+  }
+  if (data.getAll('document').length > 1 || typeof attachment === 'string') {
+    errors.document = 'Choose one supporting document.';
   }
   return errors;
 }

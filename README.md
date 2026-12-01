@@ -17,6 +17,10 @@ The home, services, service details, about and quote pages use shared content fr
 
 The header and footer use the stacked gold artwork in `public/media/ao-logo.webp`, recreated from the supplied AO logo references.
 
-The quote page uses `AO_CONTACT_EMAIL`, `AO_CONTACT_PHONE` and `AO_CONTACT_ADDRESS` for confirmed contact details. Set the server-side `AO_RFQ_ENDPOINT` to the company's receiving HTTPS endpoint to enable delivery. It receives a multipart POST with the form fields and optional PDF, DOCX or XLSX attachment. A 2xx response confirms acceptance. `AO_RFQ_TOKEN` supplies an optional bearer token. Without an endpoint, the preview checks the fields locally.
+The quote section uses `AO_CONTACT_EMAIL`, `AO_CONTACT_PHONE` and `AO_CONTACT_ADDRESS` for confirmed contact details. Set the server-side `AO_RFQ_ENDPOINT` to the company's approved HTTPS receiver to enable delivery. It receives a multipart POST with the form fields and one optional PDF, DOCX or XLSX attachment up to 4 MB. A 2xx response confirms acceptance. `AO_RFQ_TOKEN` supplies an optional bearer token. Without a valid endpoint, the form checks the fields locally.
+
+The app checks the attachment's size, declared type and file signature before forwarding it. The receiving service is responsible for full document inspection, malware scanning, access controls and retention. Use a test receiver and synthetic requests in preview deployments.
+
+The homepage is the only canonical page listed in the sitemap. If a custom production domain is approved, update `siteConfig.url` in `lib/config.ts` so the canonical URL, sitemap and social metadata use it together.
 
 Executive portraits and final mission and vision statements are still pending. The paper, printing and fulfilment visuals are generated placeholders for approved company photography.

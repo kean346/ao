@@ -14,7 +14,7 @@ export function DirectorCard({ name, role, portrait }: {
   return (
     <li ref={card} className={styles.director}>
       <div className={styles.portrait}>
-        <Image src={portrait} alt="" fill sizes="(max-width: 620px) 85vw, 30vw" unoptimized />
+        <Image src={portrait} alt="" fill sizes="(max-width: 390px) 78vw, (max-width: 620px) 19rem, (max-width: 1120px) 29vw, 20rem" />
       </div>
       <div className={styles.directorCaption}>
         <h4>{name}</h4>

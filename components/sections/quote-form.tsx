@@ -5,7 +5,7 @@ import type { FormEvent, ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { services } from '@/lib/config';
 
-import { documentError, quoteErrors, requiredFields, textLimits, todayInPretoria } from '@/lib/quote';
+import { documentError, maxDocumentMegabytes, quoteErrors, requiredFields, textLimits, todayInPretoria } from '@/lib/quote';
 import type { Errors, FieldName } from '@/lib/quote';
 import { submitQuote } from '@/app/contact/submit-quote';
 
@@ -181,7 +181,7 @@ export function QuoteForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
           <Field name="requiredDate" label="Required date" errors={errors}>
             {props => <input {...props} type="date" min={earliestDate || undefined} />}
           </Field>
-          <Field name="document" label="Supporting document" hint="PDF, DOCX or XLSX · Up to 10 MB" errors={errors} wide>
+          <Field name="document" label="Supporting document" hint={`PDF, DOCX or XLSX · Up to ${maxDocumentMegabytes} MB`} errors={errors} wide>
             {props => <input {...props} type="file" accept=".pdf,.docx,.xlsx" />}
           </Field>
           <Field name="notes" label="Additional notes" errors={errors} wide>

@@ -47,10 +47,15 @@
     animation-delay: calc(var(--word-index) * 120ms);
   }
 
-  .director[data-entrance='waiting'] { opacity: .3; }
+  .director[data-entrance='waiting'] .portrait { opacity: .3; }
 
   .director[data-entrance='playing'] {
     animation: reveal-director 460ms cubic-bezier(.19, .75, .3, 1) both;
+    animation-delay: var(--director-delay, 0ms);
+  }
+
+  .director[data-entrance='playing'] .portrait {
+    animation: reveal-portrait 460ms ease-out both;
     animation-delay: var(--director-delay, 0ms);
   }
 }
@@ -73,14 +78,13 @@
 }
 
 @keyframes reveal-director {
-  from {
-    opacity: .3;
-    transform: translateY(1.25rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { transform: translateY(1.25rem); }
+  to { transform: translateY(0); }
+}
+
+@keyframes reveal-portrait {
+  from { opacity: .3; }
+  to { opacity: 1; }
 }
 
 .supplierNote {

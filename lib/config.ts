@@ -1,4 +1,5 @@
 export const siteConfig = {
+  url: 'https://ao-jade.vercel.app/',
   name: 'AO Enterprises',
   legalName: 'AO Enterprises (Pty) Ltd',
   location: 'Pretoria, Gauteng, South Africa',

@@ -1,4 +1,4 @@
-import { notFound, redirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { services } from '@/lib/config';
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -10,5 +10,5 @@ export function generateStaticParams() {
 export default async function ServicePage({ params }: PageProps) {
   const { slug } = await params;
   if (!services.some(service => service.slug === slug)) notFound();
-  redirect(`/#details-${slug}`);
+  permanentRedirect(`/#details-${slug}`);
 }

@@ -67,6 +67,7 @@ export function Hero() {
         width={900}
         height={822}
         priority
+        fetchPriority="high"
         unoptimized
       />
       <BrassRings />

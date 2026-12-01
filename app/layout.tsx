@@ -8,7 +8,7 @@ import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { siteConfig } from '@/lib/config';
 
-const homepageUrl = new URL('https://ao-jade.vercel.app');
+const homepageUrl = new URL(siteConfig.url);
 const shareTitle = 'AO Enterprises | Commercial Supply & Procurement';
 const shareImage = {
   url: '/media/ao-share.jpg',

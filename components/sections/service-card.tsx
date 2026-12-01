@@ -17,7 +17,7 @@ export function ServiceCard({
     <article id={id} className={className ? `${styles.card} ${className}` : styles.card}>
       <h3>{service.title}</h3>
       <div className={styles.media}>
-        <Image src={service.image} alt={service.imageAlt} fill sizes={sizes} unoptimized />
+        <Image src={service.image} alt={service.imageAlt} fill sizes={sizes} />
       </div>
       <div id={`details-${service.slug}`} className={styles.details}>
         <p>{service.summary}</p>

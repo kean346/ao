@@ -1,12 +1,39 @@
+import type { Metadata } from 'next';
+import { siteConfig } from '@/lib/config';
 import { OrderSection } from '@/components/sections/order-section';
 import { DriftServices } from '@/components/sections/drift-services';
 import { Hero } from '@/components/sections/hero';
 import { CompanySections } from '@/components/sections/company-sections';
 import './homepage.css';
 
+export const metadata: Metadata = {
+  alternates: { canonical: siteConfig.url },
+};
+
+const organisation = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${siteConfig.url}#organisation`,
+  name: siteConfig.name,
+  legalName: siteConfig.legalName,
+  url: siteConfig.url,
+  logo: new URL('/media/ao-logo.webp', siteConfig.url).href,
+  description: siteConfig.description,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Pretoria',
+    addressRegion: 'Gauteng',
+    addressCountry: 'ZA',
+  },
+};
+
 export default function HomePage() {
   return (
     <div className="drift-landing">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation).replace(/</g, '\\u003c') }}
+      />
       <Hero />
       <DriftServices />
       <CompanySections />
