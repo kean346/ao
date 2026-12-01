@@ -29,7 +29,7 @@ const organisation = {
 
 export default function HomePage() {
   return (
-    <div className="drift-landing">
+    <main id="main-content" tabIndex={-1} className="drift-landing">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation).replace(/</g, '\\u003c') }}
@@ -38,6 +38,6 @@ export default function HomePage() {
       <DriftServices />
       <CompanySections />
       <OrderSection />
-    </div>
+    </main>
   );
 }

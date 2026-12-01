@@ -1,11 +1,6 @@
 import type { Metadata } from 'next';
-import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/inter';
-import '@fontsource-variable/cormorant-garamond';
-import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 import './globals.css';
-import { Navbar } from '@/components/layout/navbar';
-import { Footer } from '@/components/layout/footer';
 import { siteConfig } from '@/lib/config';
 
 const homepageUrl = new URL(siteConfig.url);
@@ -46,11 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-ZA">
       <body className="antialiased">
         <a className="skip-link" href="#main-content">Skip to content</a>
-        <div className="site-frame">
-          <Navbar />
-          <main id="main-content" tabIndex={-1}>{children}</main>
-          <Footer />
-        </div>
+        <div className="site-frame">{children}</div>
       </body>
     </html>
   );

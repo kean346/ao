@@ -7,11 +7,6 @@ body:has(.drift-landing) {
   background: #191612;
 }
 
-body:has(.drift-landing) .site-header,
-body:has(.drift-landing) .site-footer {
-  display: none;
-}
-
 .page-transition:has(.drift-landing) {
   animation: none;
 }
