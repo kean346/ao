@@ -11,8 +11,8 @@ export function DriftNavigation({
 }) {
   const links = [
     { href: '#services', label: 'Services' },
-    { href: '#about', label: 'About AO' },
     { href: '#procurement', label: 'Buying process' },
+    { href: '#about', label: 'About AO Enterprise' },
     { href: '#quote-form', label: 'Request a quote' },
   ];
   const [open, setOpen] = useState(false);

@@ -32,11 +32,11 @@ export function DriftServices() {
       if (closest) setActive(closest.id);
     }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
     const reveal = motionAllowed ? new IntersectionObserver(entries => {
-      for (const { target, isIntersecting, intersectionRatio } of entries) {
+      for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) target.setAttribute('data-reveal', 'waiting');
-        else if (intersectionRatio >= 0.14) target.setAttribute('data-reveal', 'visible');
+        else target.setAttribute('data-reveal', 'visible');
       }
-    }, { threshold: [0, 0.14] }) : null;
+    }) : null;
 
     for (const card of cards) {
       highlight.observe(card);
@@ -53,7 +53,7 @@ export function DriftServices() {
   function showService(id: string) {
     document.getElementById(id)?.scrollIntoView({
       behavior: motionAllowed ? 'smooth' : 'auto',
-      block: 'center',
+      block: 'start',
     });
   }
 

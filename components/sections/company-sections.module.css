@@ -1,0 +1,200 @@
+.company {
+  --company-ink: #fff3df;
+  --company-gold: #e3c18a;
+  --company-line: rgb(227 193 138 / 27%);
+  background: #151310;
+  color: var(--company-ink);
+}
+
+.buying {
+  padding-block: clamp(5rem, 10vw, 10rem) clamp(4rem, 8vw, 8rem);
+  border-top: 1px solid var(--company-line);
+  background:
+    linear-gradient(180deg, rgb(26 22 17 / 76%), #151310 100%),
+    url('/media/smoked-brass.webp') center / cover;
+}
+
+.eyebrow {
+  color: var(--company-gold);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+
+.buying .eyebrow {
+  text-align: center;
+}
+
+.statement {
+  max-width: 21ch;
+  margin: clamp(2rem, 5vw, 4.5rem) auto 0;
+  color: var(--company-ink);
+  font-size: clamp(1.85rem, 4.65vw, 4.65rem);
+  font-weight: 480;
+  line-height: 1.12;
+  letter-spacing: -.055em;
+  text-align: center;
+  text-wrap: pretty;
+  font-optical-sizing: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .statement[data-entrance='waiting'] .word { color: #9d8d79; }
+
+  .statement[data-entrance='playing'] .word {
+    animation: illuminate-word 220ms ease-in-out both;
+    animation-delay: calc(var(--word-index) * 120ms);
+  }
+
+  .director[data-entrance='waiting'] { opacity: .3; }
+
+  .director[data-entrance='playing'] {
+    animation: reveal-director 460ms cubic-bezier(.19, .75, .3, 1) both;
+    animation-delay: var(--director-delay, 0ms);
+  }
+}
+
+@media (min-width: 621px) {
+  .director:nth-child(2) { --director-delay: 105ms; }
+  .director:nth-child(3) { --director-delay: 210ms; }
+}
+
+@keyframes illuminate-word {
+  from { color: #9d8d79; }
+  55% {
+    color: #fff7e9;
+    text-shadow: 0 0 .24em rgb(240 192 116 / 28%);
+  }
+  to {
+    color: var(--company-ink);
+    text-shadow: none;
+  }
+}
+
+@keyframes reveal-director {
+  from {
+    opacity: .3;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.supplierNote {
+  max-width: 52ch;
+  margin: clamp(2rem, 4.5vw, 3.5rem) auto 0;
+  color: #d9cbbb;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.about {
+  padding-bottom: clamp(4rem, 8vw, 8rem);
+}
+
+.aboutPanel {
+  width: min(calc(100% - var(--gutter) - var(--gutter)), 82rem);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3.5vw, 3.5rem);
+  border: 1px solid var(--company-line);
+  border-radius: 1.25rem;
+  background: #201b16;
+}
+
+.aboutIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem clamp(1.5rem, 4.5vw, 4rem);
+  margin-bottom: clamp(1.5rem, 4vw, 3.5rem);
+  padding-bottom: clamp(1.5rem, 3.75vw, 3rem);
+  border-bottom: 1px solid var(--company-line);
+}
+
+.aboutIntro h2 {
+  max-width: 12ch;
+  font-size: clamp(2.5rem, 5vw, 5.25rem);
+  font-weight: 470;
+  letter-spacing: -.065em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.aboutIntro p {
+  max-width: 43ch;
+  color: #d9cbbb;
+  font-size: clamp(1rem, 1.5vw, 1.23rem);
+  line-height: 1.55;
+}
+
+.directors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.65rem, 2vw, 1.5rem);
+  margin-top: 1rem;
+}
+
+.director {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--company-line);
+  border-radius: .75rem;
+  background: #14120f;
+}
+
+.portrait {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-bottom: 1px solid var(--company-line);
+}
+
+.portrait img {
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portrait img { transition: transform .4s ease; }
+  .director:hover .portrait img { transform: scale(1.04); }
+}
+
+.directorCaption {
+  padding: clamp(.75rem, 1.6vw, 1.25rem);
+}
+
+.directorCaption h4 {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.directorCaption p {
+  margin-top: .35rem;
+  color: var(--company-gold);
+  font-size: .875rem;
+}
+
+.missionVision {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--company-line);
+  color: #d9cbbb;
+  font-size: .875rem;
+}
+
+.missionVision dt {
+  color: var(--company-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 620px) {
+  .aboutIntro, .directors { grid-template-columns: 1fr; }
+  .aboutIntro h2 { text-wrap: wrap; }
+}
