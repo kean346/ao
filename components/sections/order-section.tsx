@@ -1,12 +1,9 @@
 import { services, siteConfig } from '@/lib/config';
-import { getRfqEndpoint } from '@/lib/rfq-endpoint';
+import { getRfqMailer } from '@/lib/rfq-mailer';
 import { QuoteForm } from './quote-form';
 import styles from './order-section.module.css';
 
 export function OrderSection() {
-  const email = process.env.AO_CONTACT_EMAIL;
-  const phone = process.env.AO_CONTACT_PHONE;
-
   return (
     <div className={styles.section}>
       <div className={`frame-width ${styles.frame}`}>
@@ -18,16 +15,20 @@ export function OrderSection() {
             </div>
             <address className={styles.address}>
               <strong>{siteConfig.name}</strong>
-              <span>{process.env.AO_CONTACT_ADDRESS || siteConfig.location}</span>
-              {email && <a href={`mailto:${email}`}>{email}</a>}
-              {phone && <a href={`tel:${phone.replace(/[^+0-9]/g, '')}`}>{phone}</a>}
+              <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+              {siteConfig.phones.map(({ label, display, international }) => (
+                <span key={international}>
+                  {label}{' '}
+                  <a href={`tel:${international}`}>{display}</a>
+                </span>
+              ))}
             </address>
           </div>
           <div id="quote-form" className={styles.quote}>
             {services.map(service => <span id={`quote-${service.slug}`} key={service.slug} aria-hidden="true" />)}
             <h3>Request a quote</h3>
             <div className={styles.form}>
-              <QuoteForm deliveryEnabled={Boolean(getRfqEndpoint())} />
+              <QuoteForm deliveryEnabled={Boolean(getRfqMailer())} />
             </div>
           </div>
         </section>

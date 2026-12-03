@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { services } from '@/lib/config';
+import { services, siteConfig } from '@/lib/config';
 
 import { documentError, maxDocumentMegabytes, quoteErrors, requiredFields, textLimits, todayInPretoria } from '@/lib/quote';
 import type { Errors, FieldName } from '@/lib/quote';
@@ -138,7 +138,12 @@ export function QuoteForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
         setFeedback(null);
       }}
     >
-      {!deliveryEnabled && <p className="form-notice">Quote delivery is awaiting setup. You can check your request here before sending enquiries opens.</p>}
+      {!deliveryEnabled && (
+        <p className="form-notice">
+          Quote delivery is awaiting setup. You can check your request here or email it to{' '}
+          <a className="underline" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
+        </p>
+      )}
 
       <fieldset disabled={sending}>
         <legend>Your details</legend>
@@ -197,7 +202,7 @@ export function QuoteForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
         </button>
         <p ref={confirmation} tabIndex={-1} role="status" className="form-feedback" data-feedback={feedback}>
           {feedback === 'valid' && 'Your request is ready. Delivery is pending and your details are still in this browser.'}
-          {feedback === 'sent' && 'Your quote request has been sent to AO Enterprises.'}
+          {feedback === 'sent' && `Your quote request has been sent to ${siteConfig.name}.`}
           {feedback === 'failed' && 'Delivery could not be confirmed. Your details are still here.'}
           {feedback === 'invalid' && 'Check the highlighted fields and try again.'}
         </p>

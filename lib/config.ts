@@ -1,15 +1,21 @@
 export const siteConfig = {
   url: 'https://ao-jade.vercel.app/',
-  name: 'AO Enterprises',
+  name: 'AO Supply & Print',
   legalName: 'AO Enterprises (Pty) Ltd',
+  email: 'info@aoenterprises.co.za',
   location: 'Pretoria, Gauteng, South Africa',
+  phones: [
+    { label: 'Head office', display: '076 217 4270', international: '+27762174270' },
+    { label: 'Sales', display: '068 222 3611', international: '+27682223611' },
+    { label: 'Sales', display: '072 588 5294', international: '+27725885294' },
+  ],
   tagline: 'Commercial supply & procurement',
   description:
     'Reliable bulk stationery, commercial printing and long-term supply solutions for South African organisations.',
   navigation: [
     { label: 'Services', href: '/#services' },
     { label: 'Buying process', href: '/#procurement' },
-    { label: 'About AO Enterprise', href: '/#about' },
+    { label: 'About AO Supply & Print', href: '/#about' },
     { label: 'Contact', href: '/#contact' },
   ],
 };

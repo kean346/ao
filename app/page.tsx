@@ -25,15 +25,15 @@ const organisation = {
   '@id': `${siteConfig.url}#organisation`,
   name: siteConfig.name,
   legalName: siteConfig.legalName,
+  email: siteConfig.email,
   url: siteConfig.url,
   logo: new URL('/media/ao-logo.webp', siteConfig.url).href,
   description: siteConfig.description,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Pretoria',
-    addressRegion: 'Gauteng',
-    addressCountry: 'ZA',
-  },
+  contactPoint: siteConfig.phones.map(({ label, international }) => ({
+    '@type': 'ContactPoint',
+    contactType: label,
+    telephone: international,
+  })),
 };
 
 export default function HomePage() {

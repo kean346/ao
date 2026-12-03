@@ -5,6 +5,9 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { DriftNavigation } from '@/components/sections/drift-navigation';
 import { BrassRings } from '@/components/sections/brass-rings';
+import { siteConfig } from '@/lib/config';
+
+const titleLetters = Array.from(siteConfig.name.toUpperCase());
 
 const cornerCopy = [
   { position: 'top-left', lines: ['Commercial supply', '& procurement'], delay: 700 },
@@ -71,10 +74,10 @@ export function Hero() {
         unoptimized
       />
       <BrassRings />
-      <h1 id="home-title" className="brass-hero-title" aria-label="AO Enterprises">
-        {Array.from('AO ENTERPRISES', (letter, index) => (
+      <h1 id="home-title" className="brass-hero-title" aria-label={siteConfig.name}>
+        {titleLetters.map((letter, index) => (
           <span aria-hidden="true" key={index}>
-            <span style={{ '--delay': `${200 + index * 38}ms` } as CSSProperties}>{letter}</span>
+            <span style={{ '--delay': `${200 + index * 494 / (titleLetters.length - 1)}ms` } as CSSProperties}>{letter}</span>
           </span>
         ))}
       </h1>

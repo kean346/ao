@@ -22,8 +22,8 @@ export function CompanySections() {
       <section id="about" className={styles.about} aria-labelledby="about-title">
         <div className={styles.aboutPanel}>
           <div className={styles.aboutIntro}>
-            <h2 id="about-title">About AO Enterprise</h2>
-            <p>{siteConfig.legalName} is a Pretoria-based supplier. We help businesses, schools and public institutions source stationery, manage print runs and keep recurring orders on schedule.</p>
+            <h2 id="about-title">About {siteConfig.name}</h2>
+            <p>{siteConfig.legalName} trades as {siteConfig.name}. We help businesses, schools and public institutions source stationery, manage print runs and keep recurring orders on schedule.</p>
           </div>
           <h3 id="directors" className={styles.eyebrow}>Board of Directors</h3>
           <ul className={styles.directors} role="list">

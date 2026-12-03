@@ -17,7 +17,7 @@ The home, services, service details, about and quote pages use shared content fr
 
 The header and footer use the stacked gold artwork in `public/media/ao-logo.webp`, recreated from the supplied AO logo references.
 
-The quote section uses `AO_CONTACT_EMAIL`, `AO_CONTACT_PHONE` and `AO_CONTACT_ADDRESS` for confirmed contact details. Set the server-side `AO_RFQ_ENDPOINT` to the company's approved HTTPS receiver to enable delivery. It receives a multipart POST with the form fields and one optional PDF, DOCX or XLSX attachment up to 4 MB. A 2xx response confirms acceptance. `AO_RFQ_TOKEN` supplies an optional bearer token. Without a valid endpoint, the form checks the fields locally.
+Public contact details and the quote recipient are in `lib/config.ts`. To enable quote delivery, verify a sending domain in Resend, set `AO_RFQ_FROM` to an address on that domain, and store a sending-only `RESEND_API_KEY` in Vercel's server-side environment. Redeploy after configuring these settings. The server sends the request and one optional PDF, DOCX or XLSX attachment up to 4 MB to the configured company mailbox. Without these settings, the form checks the fields locally.
 
 The app checks the attachment's size, declared type and file signature before forwarding it. The receiving service is responsible for full document inspection, malware scanning, access controls and retention. Use a test receiver and synthetic requests in preview deployments.
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { siteConfig } from '@/lib/config';
 import './drift-navigation.css';
 
 export function DriftNavigation({
@@ -12,7 +13,7 @@ export function DriftNavigation({
   const links = [
     { href: '#services', label: 'Services' },
     { href: '#procurement', label: 'Buying process' },
-    { href: '#about', label: 'About AO Enterprise' },
+    { href: '#about', label: `About ${siteConfig.name}` },
     { href: '#quote-form', label: 'Request a quote' },
   ];
   const [open, setOpen] = useState(false);
@@ -44,7 +45,7 @@ export function DriftNavigation({
   return (
     <nav ref={nav} aria-label="Main" className="drift-nav" data-open={open}>
       <div className="drift-nav-pill">
-        <Link href="/" className="drift-brand" onClick={() => setOpen(false)}>AO Enterprises</Link>
+        <Link href="/" className="drift-brand" onClick={() => setOpen(false)}>{siteConfig.name}</Link>
         <button
           ref={toggle}
           type="button"
