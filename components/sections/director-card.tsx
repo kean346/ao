@@ -1,14 +1,11 @@
 'use client';
 
 import Image from 'next/image';
+import type { Director } from '@/lib/config';
 import { useViewportEntrance } from '@/lib/use-viewport-entrance';
 import styles from './company-sections.module.css';
 
-export function DirectorCard({ name, role, portrait }: {
-  name: string;
-  role: string;
-  portrait: string;
-}) {
+export function DirectorCard({ name, role, portrait, email, phone, phoneHref }: Director) {
   const card = useViewportEntrance<HTMLLIElement>();
 
   return (
@@ -19,6 +16,10 @@ export function DirectorCard({ name, role, portrait }: {
       <div className={styles.directorCaption}>
         <h4>{name}</h4>
         <p>{role}</p>
+        <address className={styles.directorContact}>
+          <a href={`mailto:${email}`}>{email}</a>
+          <a href={`tel:${phoneHref}`}>{phone}</a>
+        </address>
       </div>
     </li>
   );

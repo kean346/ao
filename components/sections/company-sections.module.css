@@ -181,6 +181,22 @@
   font-size: .875rem;
 }
 
+.directorContact {
+  display: grid;
+  justify-items: start;
+  gap: .3rem;
+  margin-top: .8rem;
+  color: #d9cbbb;
+  font-size: .875rem;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.directorContact a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 .missionVision {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -57,15 +57,26 @@ export const directors = [
     name: 'Alwyn van der Merwe',
     role: 'Chief Executive Officer',
     portrait: '/media/directors/alwyn-van-der-merwe.jpeg',
+    email: 'alwyn@aoenterprises.co.za',
+    phone: '076 217 4270',
+    phoneHref: '+27762174270',
   },
   {
     name: 'Sibusiso Junior Oratilwe Mkhatshwa',
     role: 'Chief Operating Officer',
     portrait: '/media/directors/oratilwe-mkhatshwa.jpeg',
+    email: 'ora@aoenterprises.co.za',
+    phone: '068 222 3611',
+    phoneHref: '+27682223611',
   },
   {
     name: 'Kerrigan Adams',
     role: 'Chief Financial Officer',
     portrait: '/media/directors/kerrigan-adams.jpeg',
+    email: 'kerrigan@aoenterprises.co.za',
+    phone: '072 588 5294',
+    phoneHref: '+27725885294',
   },
 ];
+
+export type Director = (typeof directors)[number];
